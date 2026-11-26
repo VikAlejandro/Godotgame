@@ -1,0 +1,25 @@
+[gd_scene format=3 uid="uid://luc7kxcw7h5a"]
+
+[ext_resource type="Script" uid="uid://djbf700fqdsk1" path="res://shield.gd" id="1_vuocu"]
+[ext_resource type="Texture2D" uid="uid://depymghdn0wxq" path="res://art/shield.png" id="2_ffst0"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_jvjwp"]
+radius = 17.0
+
+[node name="Shield" type="Node2D" unique_id=1785893306]
+script = ExtResource("1_vuocu")
+
+[node name="Area2D" type="Area2D" parent="." unique_id=2021630939]
+
+[node name="Sprite2D" type="Sprite2D" parent="Area2D" unique_id=1131560713]
+position = Vector2(-2.3841858e-07, 1.4999999)
+scale = Vector2(0.10555556, 0.097222224)
+texture = ExtResource("2_ffst0")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=2063662441]
+shape = SubResource("CircleShape2D_jvjwp")
+
+[node name="VisibleOnScreenEnabler2D" type="VisibleOnScreenEnabler2D" parent="Area2D" unique_id=1683704631]
+enable_node_path = NodePath("../..")
+
+[connection signal="area_entered" from="Area2D" to="." method="_on_area_2d_area_entered"]

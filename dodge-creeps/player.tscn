@@ -1,0 +1,89 @@
+[gd_scene format=3 uid="uid://dwqkrpv310ley"]
+
+[ext_resource type="Script" uid="uid://pcdukglar5yh" path="res://player.gd" id="1_sweqy"]
+[ext_resource type="Texture2D" uid="uid://cql5yp8s24jxy" path="res://art/player_ant_up1.png" id="2_2hs0m"]
+[ext_resource type="Texture2D" uid="uid://brvqafyvwuta6" path="res://art/player_ant_down1.png" id="2_b26j0"]
+[ext_resource type="Texture2D" uid="uid://in1lw8s5q6na" path="res://art/player_ant_down3.png" id="3_n7ghd"]
+[ext_resource type="Texture2D" uid="uid://cg3blbyuxljlo" path="res://art/player_ant_up3.png" id="4_dw050"]
+[ext_resource type="Texture2D" uid="uid://vjep23gmnaa1" path="res://art/player_ant_left1.png" id="4_nvl01"]
+[ext_resource type="Texture2D" uid="uid://d4a0aoavj6e2o" path="res://art/player_ant_left3.png" id="5_ivps1"]
+[ext_resource type="Texture2D" uid="uid://cj5upbwty4im3" path="res://art/player_ant_right1.png" id="6_urp6f"]
+[ext_resource type="Texture2D" uid="uid://omgnnt5el7gp" path="res://art/player_ant_right3.png" id="7_bwjto"]
+[ext_resource type="Texture2D" uid="uid://depymghdn0wxq" path="res://art/shield.png" id="10_n7ghd"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_fib52"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_b26j0")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_n7ghd")
+}],
+"loop": 1,
+"name": &"down",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("4_nvl01")
+}, {
+"duration": 1.0,
+"texture": ExtResource("5_ivps1")
+}],
+"loop": 1,
+"name": &"left",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("6_urp6f")
+}, {
+"duration": 1.0,
+"texture": ExtResource("7_bwjto")
+}],
+"loop": 1,
+"name": &"right",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_2hs0m")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_dw050")
+}],
+"loop": 1,
+"name": &"up",
+"speed": 5.0
+}]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_1x8vl"]
+radius = 15.0
+height = 44.0
+
+[node name="Player" type="Area2D" unique_id=1272287511 groups=["player"]]
+script = ExtResource("1_sweqy")
+metadata/_edit_group_ = true
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=413762793]
+scale = Vector2(0.7, 0.7)
+sprite_frames = SubResource("SpriteFrames_fib52")
+animation = &"down"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1960647881]
+shape = SubResource("CapsuleShape2D_1x8vl")
+
+[node name="ShieldTimer" type="Timer" parent="." unique_id=1785524493]
+wait_time = 5.0
+one_shot = true
+
+[node name="ShieldEffect" type="Sprite2D" parent="." unique_id=1476033142]
+visible = false
+modulate = Color(1, 1, 1, 0.42352942)
+position = Vector2(0.5, 3.000002)
+scale = Vector2(0.19722225, 0.18333337)
+texture = ExtResource("10_n7ghd")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]
+[connection signal="timeout" from="ShieldTimer" to="." method="_on_shield_timer_timeout"]
